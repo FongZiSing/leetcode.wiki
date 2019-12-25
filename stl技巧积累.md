@@ -6,11 +6,13 @@ stl很强大，很多基础的东西已经实现，只是我们对它还不够�
 ## 目录
 - [排序算法](#排序算法)
   - [二分插入排序](#二分插入排序)
+  - [归并排序](#归并排序)
 
 <br/>
 <br/>
 
 ## 排序算法
+
 #### 二分插入排序
 假设给定一个数组`vector<int> nums`
 ```c++
@@ -21,4 +23,25 @@ for(auto last = nums.begin()+1; last != nums.end(); ++last) {
     *first = value;
 }
 ```
-其中`lower_bound`的功能是在指定区间内查找，`copy_backward`的功能是向后拷贝。
+其中，stl提供的`lower_bound`函数，功能是在指定区间内查找；提供的`copy_backward`函数，功能是向后拷贝。
+
+<br/>
+
+#### 归并排序
+假设给定一个数组`vector<int> nums`，可以自己实现归并排序
+```c++
+void mergesort(vector<int>::iterator first, vector<int>::iterator last) {
+    int n = std::distance(first, last);
+    if(n == 0 || n == 1) return;
+    else {
+        vector<int>::iterator mid = first + n/2;
+        mergesort(first, mid);
+        mergesort(mid, last);
+        inplace_merge(first, mid, last);
+    }
+}
+```
+其中，stl提供的`distance`函数，功能是计算两个元素之间的距离；提供的`inplace_merge`函数，功能是合并两个有序数组。
+> 缺点：开销大，递归的空间开销 + 额外的内存开销。  
+> 优点：实现简单，概念简单。  
+> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ———— 《stl源码剖析》侯捷著
