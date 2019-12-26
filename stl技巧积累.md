@@ -22,7 +22,11 @@ stl提供了三个二分查找函数，分别是`lower_bound`，`upper_bound`，
 ```c++
 #include <algorithm>
 ```
-<img src="../wiki/binary_search.png" />
+`lower_bound`，`upper_bound`返回查找元素的位置，若不存在，则返回查找元素应该在的位置。  
+`binary_search`返回`true/false`
+
+<img align="center" src="../wiki/binary_search.png" width=250></img>
+
 
 <br/>
 
