@@ -1,11 +1,16 @@
 stl很强大，很多基础的东西已经实现，只是我们对它还不够了解。
-
+只需要
+```c++
+#include <algorithm>
+```
+我们就可以使用很多已经实现好的函数。
 
 <br/>
 <br/>
 
 ## 目录
 - [搜索算法](#搜索算法)
+  - [查找最大/最小值](#查找最大/最小值)
   - [二分查找](#二分查找)
 - [排序算法](#排序算法)
   - [二分插入排序](#二分插入排序)
@@ -16,19 +21,25 @@ stl很强大，很多基础的东西已经实现，只是我们对它还不够�
 
 ## 搜索算法
 
+#### 查找最大/最小值
+假设给定一个数组`vector<int> nums`  
+一般我们可以自己写for循环查找最大/最小值，但实际上stl提供了相应的函数。
+```c++
+vector<int>::iterator max = max_element(nums.begin(), nums.end());
+vector<int>::iterator min = min_element(nums.begin(), nums.end());
+```
+
+<br/>
+
 #### 二分查找
 stl提供了三个二分查找函数，分别是`lower_bound`，`upper_bound`，`binary_search`
-使用时需要
-```c++
-#include <algorithm>
-```
 `lower_bound`，`upper_bound`返回查找元素的位置，若不存在，则返回查找元素应该在的位置。  
-`binary_search`返回`true/false`
-
-<img align="center" src="../wiki/binary_search.png" width=250></img>
+`binary_search`返回`true/false`  
+![](binary_search.png)
 
 
 <br/>
+
 
 ## 排序算法
 
