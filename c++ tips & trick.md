@@ -8,6 +8,8 @@
   - [归并排序](#归并排序)
 - [字符串处理](#字符串处理)
   - [split函数实现](#split函数实现)
+- [数据读取](#数据读取)
+  - [使用istreambuf_iterator读取整个文件](#使用istreambuf_iterator读取整个文件)
 <br/>
 <br/>
 
@@ -95,5 +97,26 @@ vector<string> split(const string & str, const char delim) {
         res.emplace_back(move(temp));
     }
     return res;
+}
+```
+<br/>
+
+
+
+## ◈ 数据读取
+
+#### 使用istreambuf_iterator读取整个文件
+```c++
+#include <string>
+#include <fstream>
+#include <iterator>
+using namespace std;
+
+inline string readFile(const string & filename) {
+    ifstream in(filename);
+    istreambuf_iterator<char> begin(in), end;
+    string content(begin, end);
+    in.close();
+    return content;
 }
 ```
