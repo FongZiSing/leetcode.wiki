@@ -6,6 +6,8 @@
 - [排序](#排序)
   - [二分插入排序](#二分插入排序)
   - [归并排序](#归并排序)
+- [删除](#删除)
+  - [使用erase-remove删除指定元素](#使用erase-remove删除指定元素)
 - [字符串处理](#字符串处理)
   - [split函数实现](#split函数实现)
 - [数据读取](#数据读取)
@@ -19,29 +21,29 @@
 
 #### 查找最大值
 ```c++
-vector<int>::iterator max_index = max_element(arr.begin(), arr.end());
+auto max_index = max_element(arr.begin(), arr.end());
 ```
 <br/>
 
 
 #### 查找最小值
 ```c++
-vector<int>::iterator min_index = min_element(arr.begin(), arr.end());
+auto min_index = min_element(arr.begin(), arr.end());
 ```
 <br/>
 
 
 #### 查找指定值
 ```c++
-vector<int>::iterator index = find(arr.begin(), arr.end(), value);
+auto index = find(arr.begin(), arr.end(), value);
 ```
 <br/>
 
 
 #### 二分查找
 ```c++
-vector<int>::iterator lower_index = lower_bound(arr.begin(), arr.end(), value);
-vector<int>::iterator upper_index = lower_bound(arr.begin(), arr.end(), value);
+auto lower_index = lower_bound(arr.begin(), arr.end(), value);
+auto upper_index = lower_bound(arr.begin(), arr.end(), value);
 bool existed = binary_search(arr.begin(), arr.end(), value);
 ```
 <br/>
@@ -74,6 +76,19 @@ void mergesort(vector<int>::iterator first, vector<int>::iterator last) {
         inplace_merge(first, mid, last);
     }
 }
+```
+<br/>
+
+
+
+## ◈ 删除
+
+#### 使用erase-remove删除指定元素
+```c++
+vector<int> arr = { 0, 1, 2, 1, 3, 1 };
+int value = 1;
+arr.erase(remove(arr.begin(), arr.end(), value), arr.end());
+// arr = { 0, 2, 3 }rn res;
 ```
 <br/>
 
