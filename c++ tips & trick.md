@@ -88,7 +88,7 @@ void mergesort(vector<int>::iterator first, vector<int>::iterator last) {
 vector<int> arr = { 0, 1, 2, 1, 3, 1 };
 int value = 1;
 arr.erase(remove(arr.begin(), arr.end(), value), arr.end());
-// arr = { 0, 2, 3 }rn res;
+// arr = { 0, 2, 3 }
 ```
 <br/>
 
