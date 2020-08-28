@@ -8,7 +8,7 @@
   - [归并排序](#归并排序)
 - [删除](#删除)
   - [erase-remove删除指定元素](#erase-remove删除指定元素)
-  - [unique-remove相邻元素去重](#erase-remove相邻元素去重)
+  - [unique-remove相邻元素去重](#unique-remove相邻元素去重)
 - [字符串处理](#字符串处理)
   - [split函数实现](#split函数实现)
 - [数据读取](#数据读取)
