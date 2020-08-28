@@ -7,7 +7,8 @@
   - [二分插入排序](#二分插入排序)
   - [归并排序](#归并排序)
 - [删除](#删除)
-  - [使用erase-remove删除指定元素](#使用erase-remove删除指定元素)
+  - [erase-remove删除指定元素](#erase-remove删除指定元素)
+  - [unique-remove相邻元素去重](#erase-remove相邻元素去重)
 - [字符串处理](#字符串处理)
   - [split函数实现](#split函数实现)
 - [数据读取](#数据读取)
@@ -83,7 +84,7 @@ void mergesort(vector<int>::iterator first, vector<int>::iterator last) {
 
 ## ◈ 删除
 
-#### 使用erase-remove删除指定元素
+#### erase-remove删除指定元素
 ```c++
 vector<int> arr = { 0, 1, 2, 1, 3, 1 };
 int value = 1;
@@ -92,6 +93,13 @@ arr.erase(remove(arr.begin(), arr.end(), value), arr.end());
 ```
 <br/>
 
+
+#### unique-remove相邻元素去重
+```c++
+vector<int> arr = { 0, 1, 1, 1, 2, 3 };
+arr.erase(unique(arr.begin(), arr.end()), arr.end());
+// arr = { 0, 1， 2, 3 }
+```
 
 
 ## ◈ 字符串处理
